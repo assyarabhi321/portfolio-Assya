@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projets — Assya Rabhi</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand">
+      <div class="container barre">
+        <a class="navbar-brand marque" href="index.html">✦ Assya Rabhi</a>
+        <ul class="navbar-nav menu">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link active" href="projets.html">Projets</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <button class="btn btn-mission btn-sm" id="bouton-ciel" type="button">☾ Mode nuit</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="contenu">
+
+    <section class="bloc">
+      <h1>Mes projets</h1>
+      <p>Six projets réalisés à l'ECE Paris : des jeux en C, des systèmes électroniques et des simulations en Python. Chaque fois, l'idée est la même : comprendre comment ça marche, puis le faire fonctionner.</p>
+      <div class="filtres">
+        <button class="btn btn-pastille actif" id="filtre-tous" type="button">Tous</button>
+        <button class="btn btn-pastille" id="filtre-c" type="button">Programmation C</button>
+        <button class="btn btn-pastille" id="filtre-embarque" type="button">Électronique &amp; embarqué</button>
+        <button class="btn btn-pastille" id="filtre-simulation" type="button">Simulation Python</button>
+      </div>
+    </section>
+
+    <section class="projets">
+      <div class="row g-4">
+
+        <!-- Grille Bootstrap : 1 colonne sur mobile, 2 dès sm, 3 dès md -->
+        <div class="col-12 col-sm-6 col-md-4 projet-col" id="projet-pang">
+          <article class="card projet">
+            <!-- Pour ta photo : remplace l'emoji par <img src="assets/super-pang.jpg" alt="Capture du jeu Super Pang ECE"> -->
+            <div class="visuel">🎯</div>
+            <div class="card-body">
+              <p class="badge-categorie">Programmation C</p>
+              <h2 class="card-title">Super Pang ECE : jeu de tir 2D</h2>
+              <p class="date">mars 2026 – mai 2026</p>
+              <p class="card-text">Un jeu d'action 2D inspiré de l'arcade Pang, développé en C avec Allegro 4. Les bulles se divisent, rebondissent et obéissent à la gravité. Projectiles, bonus et collisions sont gérés en temps réel, avec un combat de boss final et un système de sauvegarde.</p>
+              <ul class="technos">
+                <li class="techno">C</li>
+                <li class="techno">Allegro 4</li>
+                <li class="techno">Mémoire dynamique</li>
+                <li class="techno">Collisions</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-4 projet-col" id="projet-piano">
+          <article class="card projet">
+            <!-- Pour ta photo : <img src="assets/ece-hero.jpg" alt="Le piano interactif ECE Hero"> -->
+            <div class="visuel v-embarque">🎹</div>
+            <div class="card-body">
+              <p class="badge-categorie">Électronique · Embarqué</p>
+              <h2 class="card-title">ECE Hero : piano interactif avec interface graphique</h2>
+              <p class="date">févr. 2026 – avr. 2026</p>
+              <p class="card-text">Un piano qui mêle électronique analogique et programmation. Un synthétiseur monté sur breadboard génère les notes (NE555 en montage astable, transistor 2N7000 pour l'amplification). Un Arduino Nano mesure les fréquences en temps réel et les envoie par liaison série USB. Un jeu de type « Piano Tiles », fait sous Processing, se synchronise avec l'instrument pour gérer le score et le rythme.</p>
+              <ul class="technos">
+                <li class="techno">Électronique analogique</li>
+                <li class="techno">NE555</li>
+                <li class="techno">Arduino Nano</li>
+                <li class="techno">Java / Processing</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-4 projet-col" id="projet-heroes">
+          <article class="card projet">
+            <!-- Pour ta photo : <img src="assets/ece-heroes.jpg" alt="Capture du jeu ECE Heroes"> -->
+            <div class="visuel">🍬</div>
+            <div class="card-body">
+              <p class="badge-categorie">Programmation C</p>
+              <h2 class="card-title">ECE Heroes : jeu Match-3</h2>
+              <p class="date">nov. 2025 – janv. 2026</p>
+              <p class="card-text">Un moteur de jeu Match-3, inspiré de Candy Crush, en C dans la console Windows. La grille de 25 × 45 est une matrice d'entiers. Mes algorithmes détectent des motifs (alignements de 4 à 6, croix de 9, carrés 4×4), puis la gravité fait retomber les cases pour combler les trous.</p>
+              <ul class="technos">
+                <li class="techno">C</li>
+                <li class="techno">Matrices</li>
+                <li class="techno">Algorithmique</li>
+                <li class="techno">Fichiers texte</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-4 projet-col" id="projet-bipbip">
+          <article class="card projet">
+            <!-- Pour ta photo : <img src="assets/bip-bip.jpg" alt="Les deux bipeurs Bip Bip ECE"> -->
+            <div class="visuel v-embarque">📟</div>
+            <div class="card-body">
+              <p class="badge-categorie">Électronique · Embarqué</p>
+              <h2 class="card-title">Bip Bip ECE : radio messagerie sans fil</h2>
+              <p class="date">oct. 2025 – janv. 2026</p>
+              <p class="card-text">Deux bipeurs qui s'échangent des messages texte par ondes radio grâce à des modules nRF24L01. J'ai programmé les Arduino, géré la mémoire EEPROM et mis en place un protocole de communication, puis assemblé et testé le matériel (écrans LCD, modules de transmission).</p>
+              <ul class="technos">
+                <li class="techno">C</li>
+                <li class="techno">Arduino</li>
+                <li class="techno">nRF24L01</li>
+                <li class="techno">EEPROM</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-4 projet-col" id="projet-parachute">
+          <article class="card projet">
+            <!-- Pour ta photo : <img src="assets/parachute.png" alt="Courbe de vitesse du parachutiste"> -->
+            <div class="visuel v-simu">🪂</div>
+            <div class="card-body">
+              <p class="badge-categorie">Mécanique · Simulation</p>
+              <h2 class="card-title">Simulation d'un saut en parachute</h2>
+              <p class="date">TP de simulation numérique · ECE Paris</p>
+              <p class="card-text">Le saut d'une parachutiste en deux phases : chute libre avec frottement laminaire, puis descente freinée après l'ouverture du parachute avec frottement turbulent. J'ai posé les hypothèses et les équations différentielles du mouvement, résolu le tout numériquement avec Python, puis tracé et interprété l'évolution du mouvement.</p>
+              <ul class="technos">
+                <li class="techno">Python</li>
+                <li class="techno">Mécanique</li>
+                <li class="techno">Équations différentielles</li>
+                <li class="techno">Frottements</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-4 projet-col" id="projet-rlc">
+          <article class="card projet">
+            <!-- Pour ta photo : <img src="assets/rlc.png" alt="Réponse du circuit RLC en fonction de la fréquence"> -->
+            <div class="visuel v-simu">⚡</div>
+            <div class="card-body">
+              <p class="badge-categorie">Électronique · Simulation</p>
+              <h2 class="card-title">Filtrage et résonance dans un circuit RLC perturbé</h2>
+              <p class="date">TP de simulation numérique · ECE Paris</p>
+              <p class="card-text">Un circuit RLC série alimenté par une tension non idéale, perturbée comme dans un vrai montage. J'ai modélisé le circuit sous différentes hypothèses, établi son équation différentielle et simulé sa réponse avec Python, pour mettre en évidence son rôle de filtre, la résonance et l'effet des perturbations.</p>
+              <ul class="technos">
+                <li class="techno">Python</li>
+                <li class="techno">Circuit RLC</li>
+                <li class="techno">Filtrage</li>
+                <li class="techno">Résonance</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <p>© 2026 Assya Rabhi — fait avec ✦ et du code</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

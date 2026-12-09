@@ -1,0 +1,425 @@
+/* ==========================================================
+   style.css : mon portfolio
+   Chargé APRÈS Bootstrap : mes règles passent donc en dernier.
+   Uniquement des règles vues en cours : sélecteurs de classe, variables,
+   box model, Flexbox, Grid, :hover et une media query en bas du fichier.
+   ========================================================== */
+
+/* ---------- 1. Remise à zéro (vue en cours) ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Bootstrap remet des marges sur ces balises : on les annule */
+h1, h2, h3, p, ul {
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- 2. La charte : toutes les couleurs au même endroit ---------- */
+:root {
+  --rose: #FFB6D9;
+  --rose-fonce: #C23B88;
+  --violet: #B79CFF;
+  --violet-fonce: #6D47E0;
+  --ciel: #A8D8FF;
+  --encre: #2B2A4C;
+  --carte: #FFFFFF;
+  --survol: #FBF7FF;
+  --bordure: #E4D9FF;
+  --fond: #F6EEFF;
+  --hero: #EBDDFF;
+  --texte-pastel: #2B2A4C; /* texte posé sur les pastels : ne change jamais */
+}
+
+/* Mode nuit : on ne change que les variables, tout le site suit.
+   La classe « nuit » est ajoutée sur le body par script.js */
+.nuit {
+  --rose-fonce: #FF9AC8;
+  --violet-fonce: #C7B4FF;
+  --encre: #F4EFFF;
+  --carte: #2B2557;
+  --survol: #352E6B;
+  --bordure: #4B418F;
+  --fond: #1B1745;
+  --hero: #2F2B77;
+}
+
+/* ---------- 3. Base ---------- */
+body {
+  font-family: "Quicksand", "Segoe UI", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--encre);
+  background-color: var(--fond);
+}
+
+h1, h2, h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--encre);
+}
+
+h1 { font-size: 2.6rem; }
+h2 { font-size: 1.9rem; }
+h3 { font-size: 1.3rem; }
+
+a {
+  color: var(--violet-fonce);
+}
+
+a:hover {
+  color: var(--rose-fonce);
+}
+
+/* Boutons Bootstrap repeints aux couleurs de la charte */
+.btn-mission {
+  --bs-btn-color: var(--texte-pastel);
+  --bs-btn-bg: var(--violet);
+  --bs-btn-border-color: var(--violet);
+  --bs-btn-hover-color: var(--texte-pastel);
+  --bs-btn-hover-bg: var(--rose);
+  --bs-btn-hover-border-color: var(--rose);
+  --bs-btn-active-color: var(--texte-pastel);
+  --bs-btn-active-bg: var(--rose);
+  --bs-btn-active-border-color: var(--rose);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* Petits boutons « pastille » (domaines et filtres) */
+.btn-pastille {
+  --bs-btn-color: var(--encre);
+  --bs-btn-bg: var(--carte);
+  --bs-btn-border-color: var(--violet);
+  --bs-btn-hover-color: var(--texte-pastel);
+  --bs-btn-hover-bg: var(--rose);
+  --bs-btn-hover-border-color: var(--rose);
+  --bs-btn-active-color: var(--texte-pastel);
+  --bs-btn-active-bg: var(--rose);
+  --bs-btn-active-border-color: var(--rose);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* classe « actif » ajoutée par script.js sur le bouton choisi */
+.btn-pastille.actif {
+  --bs-btn-color: var(--texte-pastel);
+  --bs-btn-bg: var(--violet);
+  --bs-btn-border-color: var(--violet);
+  --bs-btn-hover-color: var(--texte-pastel);
+  --bs-btn-hover-bg: var(--violet);
+  --bs-btn-hover-border-color: var(--violet);
+}
+
+/* ---------- 4. En-tête et menu (Flexbox) ---------- */
+.site-header {
+  background-color: var(--carte);
+}
+
+/* La navbar Bootstrap lit ses couleurs dans des variables : on les remplace */
+.navbar {
+  --bs-navbar-color: var(--encre);
+  --bs-navbar-hover-color: var(--rose-fonce);
+  --bs-navbar-active-color: var(--violet-fonce);
+  --bs-navbar-brand-color: var(--encre);
+  --bs-navbar-brand-hover-color: var(--rose-fonce);
+}
+
+.navbar .barre {
+  gap: 12px;
+}
+
+.marque {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.menu {
+  gap: 24px;
+}
+
+.menu .nav-link.active {
+  font-weight: 700;
+}
+
+/* ---------- 5. Contenu centré (max-width + margin: 0 auto) ---------- */
+.contenu {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  max-width: 1000px;
+  min-height: 600px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.bloc {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- 6. Accueil ---------- */
+
+/* Grande carte de présentation : photo à gauche, texte à droite */
+.presentation {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 32px;
+  border: 2px solid var(--bordure);
+  border-radius: 24px;
+  background-color: var(--hero);
+}
+
+/* .avatar sert à la pastille « AR », et à ta photo si tu en ajoutes une */
+.avatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 160px;
+  width: 160px;
+  height: 160px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: var(--texte-pastel);
+  border: 6px solid var(--carte);
+  border-radius: 80px;
+  background-color: var(--rose);
+}
+
+.presentation-texte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+}
+
+.etiquette {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--violet-fonce);
+}
+
+/* Les domaines cliquables */
+.domaines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Cartes : même style partout */
+.panneau,
+.valeur,
+.projet,
+.encart {
+  color: var(--encre);
+  background-color: var(--carte);
+  border: 2px solid var(--bordure);
+  border-radius: 16px;
+}
+
+.panneau,
+.valeur,
+.encart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+}
+
+/* Ce qui m'anime (Grid) */
+.valeurs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.valeur.v2 { border: 2px solid var(--violet); }
+.valeur.v3 { border: 2px solid var(--ciel); }
+
+.petite-note {
+  font-size: 0.95rem;
+}
+
+/* ---------- 7. Page projets ---------- */
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* La colonne Bootstrap devient un conteneur flex : la carte prend toute la hauteur */
+.projet-col {
+  display: flex;
+}
+
+.projet {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 16px;
+  padding: 12px;
+}
+
+.projet .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  padding: 8px 12px 12px;
+}
+
+.projet .card-title {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+/* L'emplacement de l'image du projet.
+   Pour mettre ta photo : remplace l'emoji par
+   <img src="assets/ma-photo.jpg" alt="Description de l'image"> */
+.visuel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 170px;
+  font-size: 3.6rem;
+  border-radius: 12px;
+  background-color: var(--rose);
+}
+
+.visuel.v-embarque { background-color: var(--ciel); }
+.visuel.v-simu     { background-color: var(--violet); }
+
+.badge-categorie {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background-color: var(--rose);
+  color: var(--texte-pastel);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.date {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--violet-fonce);
+}
+
+/* Les technologies, poussées en bas de la carte (margin-top: auto) */
+.technos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  list-style: none;
+}
+
+.techno {
+  padding: 4px 12px;
+  border: 2px solid var(--violet);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Quand la souris passe sur une carte, elle est « sélectionnée » */
+.projet:hover,
+.valeur:hover,
+.panneau:hover {
+  border: 2px solid var(--violet-fonce);
+  background-color: var(--survol);
+}
+
+/* Un projet masqué par le filtre (classe ajoutée par script.js) */
+.projet-col.cache {
+  display: none;
+}
+
+/* ---------- 8. Page contact : formulaire en colonne ---------- */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+label {
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--bordure);
+  border-radius: 10px;
+  background-color: var(--carte);
+  color: var(--encre);
+  font-family: "Quicksand", "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+}
+
+textarea {
+  height: 140px;
+}
+
+.formulaire .bouton-envoi {
+  align-self: flex-end;
+}
+
+.liens {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+}
+
+/* ---------- 9. Pied de page ---------- */
+.pied {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+  background-color: var(--fond);
+}
+
+/* ==========================================================
+   10. MOBILE : la media query, toujours en bas du fichier
+   ========================================================== */
+@media (max-width: 768px) {
+  .navbar .barre {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .presentation {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+  }
+
+  .valeurs {
+    grid-template-columns: 1fr;
+  }
+
+  h1 { font-size: 2.1rem; }
+  h2 { font-size: 1.6rem; }
+}

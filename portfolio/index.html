@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assya Rabhi — Accueil</title>
+  <!-- Bootstrap d'abord, puis les polices, puis MON style.css en dernier -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand">
+      <div class="container barre">
+        <a class="navbar-brand marque" href="index.html">✦ Assya Rabhi</a>
+        <ul class="navbar-nav menu">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="projets.html">Projets</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <button class="btn btn-mission btn-sm" id="bouton-ciel" type="button">☾ Mode nuit</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="contenu">
+
+    <section class="presentation">
+      <!-- Pour mettre une photo plus tard : remplace cette div par
+           <img class="avatar" src="assets/photo.jpg" alt="Portrait d'Assya Rabhi" width="160" height="160"> -->
+      <div class="avatar">AR</div>
+      <div class="presentation-texte">
+        <p class="etiquette">Bachelor 1 · Data &amp; IA · ECE Paris</p>
+        <h1>Assya Rabhi</h1>
+        <p>Je conçois des choses utiles et je les fais fonctionner pour de vrai, du circuit électronique au code. Voici ce que j'ai déjà construit.</p>
+        <a class="btn btn-mission" href="projets.html">Voir mes projets</a>
+      </div>
+    </section>
+
+    <section class="bloc" id="domaines">
+      <h2>✦ Ce que je sais faire</h2>
+      <p>Choisis un domaine pour voir ce que j'y ai réalisé.</p>
+      <div class="domaines">
+        <button class="btn btn-pastille" id="domaine-c" type="button">Programmation en C</button>
+        <button class="btn btn-pastille" id="domaine-embarque" type="button">Électronique &amp; embarqué</button>
+        <button class="btn btn-pastille" id="domaine-simulation" type="button">Simulation en Python</button>
+        <button class="btn btn-pastille" id="domaine-data" type="button">Data &amp; IA</button>
+      </div>
+      <div class="panneau">
+        <h3 id="panneau-titre">Programmation en C</h3>
+        <p id="panneau-texte">Mes deux jeux, Super Pang ECE et ECE Heroes, sont écrits entièrement en C : algorithmique, matrices, gestion dynamique de la mémoire, sauvegarde dans des fichiers et code découpé en modules.</p>
+      </div>
+    </section>
+
+    <section class="bloc">
+      <h2>✦ Ce qui m'anime</h2>
+      <div class="valeurs">
+        <div class="valeur">
+          <h3>Créer des choses utiles</h3>
+          <p>Un projet doit servir à quelque chose : j'aime concevoir des outils qui aident vraiment les gens.</p>
+        </div>
+        <div class="valeur v2">
+          <h3>Aller jusqu'au bout</h3>
+          <p>Pour moi, un projet va du schéma au produit qui marche : câbler, programmer, tester, corriger.</p>
+        </div>
+        <div class="valeur v3">
+          <h3>Innover</h3>
+          <p>Innover, c'est relier des mondes qui se parlent peu. Avec ECE Hero, un piano monté sur breadboard est relié à un jeu sur ordinateur qui suit mon rythme et mon score.</p>
+        </div>
+      </div>
+      <p class="petite-note"><em>Et quand je lève les yeux : l'astronomie me fascine, et je veux un jour y appliquer la data et l'IA.</em></p>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <p>© 2026 Assya Rabhi — fait avec ✦ et du code</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
