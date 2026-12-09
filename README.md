@@ -9,3 +9,4 @@ Six projets d'ingénierie (jeux en C, systèmes embarqués, simulations Python),
 - Interactions : mode jour / nuit, domaines cliquables, filtre des projets
 
 Site en ligne : (lien GitHub Pages à ajouter ici)
+
